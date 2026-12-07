@@ -1,0 +1,9 @@
+.git
+.github
+old
+.DS_Store
+.env
+.env.*
+**/target
+**/Cargo.lock
+project_spec.md

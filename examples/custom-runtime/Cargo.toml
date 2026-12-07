@@ -1,0 +1,8 @@
+[package]
+name = "custom-runtime"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+andromeda-core = { git = "https://github.com/tryandromeda/andromeda", rev = "e5b81020d11b43d9ec46d251ce2daa5a8507d036" }
+nova_vm = { git = "https://github.com/load1n9/nova", rev = "1a8d84d74af45e320cdf1951a14f29e6c07e40e9" }

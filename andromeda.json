@@ -1,0 +1,9 @@
+{
+  "runtime": { "jsx_import_source": "preact" },
+  "imports": {
+    "persei": "https://raw.githubusercontent.com/tryandromeda/persei/main/mod.ts",
+    "persei/": "https://raw.githubusercontent.com/tryandromeda/persei/main/",
+    "preact": "https://esm.sh/preact@10.29.8",
+    "preact/": "https://esm.sh/preact@10.29.8/"
+  }
+}

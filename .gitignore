@@ -1,13 +1,6 @@
-# dotenv environment variable files
+.DS_Store
 .env
-.env.development.local
-.env.test.local
-.env.production.local
-.env.local
-
-# Fresh build directory
-_fresh/
-# npm + other dependencies
-node_modules/
-vendor/
-
+.env.*
+!.env.example
+/examples/custom-runtime/target/
+/examples/custom-runtime/Cargo.lock

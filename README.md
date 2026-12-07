@@ -1,53 +1,15 @@
-# Andromeda Website
+# Andromeda website
 
-The official website and docs for
-[Andromeda](https://github.com/tryandromeda/andromeda), a modern JavaScript and
-TypeScript runtime built entirely in Rust and powered by the
-[Nova JavaScript engine](https://trynova.dev/).
+The website is being rebuilt with [Persei](https://github.com/tryandromeda/persei) and Andromeda.
 
-## Live Website
+## Development
 
-Visit the live documentation at:
-**[tryandromeda.dev](https://tryandromeda.dev)**
+Install Andromeda. From this repository's directory, run
 
-##  Development
+```sh
+andromeda run server.tsx
+```
 
-### Prerequisites
+Open http://localhost:8000. Set `PORT` to use another port. The import map loads Persei from raw GitHub URLs. No framework checkout is required. After Persei changes at the same URL, run `andromeda run --reload server.tsx` to refresh cached imports.
 
-- [Deno](https://deno.land/) 2.0 or higher
-
-### Getting Started
-
-1. **Clone the repository**:
-
-   ```bash
-   git clone https://github.com/tryandromeda/website.git
-   cd website
-   ```
-
-2. **Start the development server**:
-
-   ```bash
-   deno task dev
-   ```
-
-3. **Open your browser** to `http://localhost:8000`
-
-## Contributing to Documentation
-
-We welcome contributions to improve the documentation! Here's how you can help:
-
-### Adding New Documentation
-
-1. **API Documentation**: Add new files to `static/content/docs/api/`
-2. **Examples**: Add code examples to `static/content/docs/examples/`
-3. **Guides**: Add tutorials to `static/content/docs/`
-
-## Links
-
-- **[Andromeda Runtime](https://github.com/tryandromeda/andromeda)** - Main
-  repository
-- **[Nova JavaScript Engine](https://trynova.dev/)** - Underlying engine
-- **[WinterTC](https://wintertc.org/)** - Runtime compatibility standard
-
----
+The homepage and documentation are rendered on the server without a separate build command. One small browser module adds Copy buttons to installation commands, example files, and documentation code blocks. Content and platform switching still work without browser JavaScript.
