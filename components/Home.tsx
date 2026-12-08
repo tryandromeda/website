@@ -19,28 +19,13 @@ export function Home({ httpSource, rustSource, httpConfig, rustConfig }: HomePro
           <p>Andromeda runs JavaScript and TypeScript outside the browser, with built-in web APIs and support for native Rust extensions.</p>
         </div>
       </section>
-      <fieldset class="switcher install">
-        <legend class="sr-only">Install Andromeda for your platform</legend>
-        <input class="sr-only" id="macos" type="radio" name="platform" defaultChecked />
-        <label for="macos">macOS</label>
-        <input class="sr-only" id="linux" type="radio" name="platform" />
-        <label for="linux">Linux</label>
-        <input class="sr-only" id="windows" type="radio" name="platform" />
-        <label for="windows">Windows</label>
-        <button class="install-copy" type="button" hidden aria-live="polite">Copy</button>
-        <div class="panels commands">
-          <pre class="panel macos"><Code source={shell} language="sh" /></pre>
-          <pre class="panel linux"><Code source={shell} language="sh" /></pre>
-          <pre class="panel windows"><Code source="irm https://tryandromeda.dev/install.ps1 | iex" language="powershell" /></pre>
-        </div>
-      </fieldset>
       <section class="examples" aria-labelledby="http-title">
         <h2 id="http-title">Build a web server</h2>
         <p class="section-description">Start a server with Andromeda's built-in HTTP API. Write the page in JSX and use Preact to turn it into HTML.</p>
         <ol class="walkthrough">
           <li>
             <h3>Create a project</h3>
-            <p>Install Andromeda using the command above, then create a folder called <code>hello-andromeda</code>. Save this as <code>andromeda.json</code> inside it. The import map tells Andromeda where to download Preact and its HTML renderer.</p>
+            <p>Install Andromeda using the command below, then create a folder called <code>hello-andromeda</code>. Save this as <code>andromeda.json</code> inside it. The import map tells Andromeda where to download Preact and its HTML renderer.</p>
             <SourceBlock name="andromeda.json" href="/examples/http/andromeda.json" source={httpConfig} />
           </li>
           <li>
@@ -54,6 +39,21 @@ export function Home({ httpSource, rustSource, httpConfig, rustConfig }: HomePro
             <pre class="command-block"><Code source="andromeda run server.tsx" language="sh" /></pre>
           </li>
         </ol>
+        <fieldset class="switcher install">
+          <legend class="sr-only">Install Andromeda for your platform</legend>
+          <input class="sr-only" id="macos" type="radio" name="platform" defaultChecked />
+          <label for="macos">macOS</label>
+          <input class="sr-only" id="linux" type="radio" name="platform" />
+          <label for="linux">Linux</label>
+          <input class="sr-only" id="windows" type="radio" name="platform" />
+          <label for="windows">Windows</label>
+          <button class="install-copy" type="button" hidden aria-live="polite">Copy</button>
+          <div class="panels commands">
+            <pre class="panel macos"><Code source={shell} language="sh" /></pre>
+            <pre class="panel linux"><Code source={shell} language="sh" /></pre>
+            <pre class="panel windows"><Code source="irm https://tryandromeda.dev/install.ps1 | iex" language="powershell" /></pre>
+          </div>
+        </fieldset>
       </section>
       <section class="examples" aria-labelledby="runtime-title">
         <h2 id="runtime-title">Build your own runtime</h2>

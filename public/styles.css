@@ -24,6 +24,7 @@ body {
     margin: 0;
     min-width: 280px;
     min-height: 100svh;
+    overflow-x: clip;
 }
 a {
     color: inherit;
@@ -130,9 +131,11 @@ nav a:hover {
     isolation: isolate;
     overflow: hidden;
     max-width: none;
+    width: 100vw;
+    margin: -68px calc(50% - 50vw) 0;
     min-height: 480px;
-    padding: 40px 32px 120px;
-    border-radius: 6px;
+    padding: 64px max(24px, calc((100vw - 960px) / 2)) 120px;
+    border-radius: 0;
 }
 .hero-art {
     position: absolute;
@@ -155,10 +158,10 @@ nav a:hover {
     z-index: -1;
     pointer-events: none;
     background: linear-gradient(
-        90deg,
-        rgb(4 5 5 / 80%),
-        rgb(4 5 5 / 10%) 70%,
-        transparent
+        105deg,
+        rgb(4 5 5 / 72%) 0%,
+        rgb(4 5 5 / 32%) 45%,
+        transparent 72%
     );
 }
 .intro-copy {
@@ -179,47 +182,6 @@ nav a:hover {
 @keyframes hero-star-spin {
     to {
         transform: rotate(360deg);
-    }
-}
-@media (prefers-reduced-motion: no-preference) {
-    .sandstorm-far .sandstorm-drift {
-        animation: sandstorm-drift-far 26s ease-in-out infinite alternate;
-    }
-    .sandstorm-mid .sandstorm-drift {
-        animation: sandstorm-drift-mid 18s ease-in-out infinite alternate;
-    }
-    .sandstorm-near .sandstorm-drift {
-        animation: sandstorm-drift-near 13s ease-in-out infinite alternate;
-    }
-}
-@keyframes sandstorm-drift-far {
-    from {
-        transform: translate3d(-180px, 14px, 0);
-        opacity: 0.72;
-    }
-    to {
-        transform: translate3d(220px, -18px, 0);
-        opacity: 0.96;
-    }
-}
-@keyframes sandstorm-drift-mid {
-    from {
-        transform: translate3d(-260px, 10px, 0);
-        opacity: 0.68;
-    }
-    to {
-        transform: translate3d(260px, -22px, 0);
-        opacity: 0.98;
-    }
-}
-@keyframes sandstorm-drift-near {
-    from {
-        transform: translate3d(-320px, 8px, 0);
-        opacity: 0.55;
-    }
-    to {
-        transform: translate3d(280px, -16px, 0);
-        opacity: 0.88;
     }
 }
 h1 {
@@ -480,16 +442,26 @@ h2 {
         line-height: 1.25;
     }
     .intro {
-        min-height: 0;
-        padding: 28px 20px 170px;
+        min-height: 420px;
+        padding: 36px 20px 210px;
+    }
+    .hero-art svg {
+        width: 165%;
+        margin-left: -46%;
     }
     .intro::before {
         background: linear-gradient(
             180deg,
-            rgb(4 5 5 / 94%),
-            rgb(4 5 5 / 80%) 60%,
-            rgb(4 5 5 / 5%)
+            rgb(4 5 5 / 92%) 0%,
+            rgb(4 5 5 / 72%) 48%,
+            rgb(4 5 5 / 5%) 78%
         );
+    }
+}
+@media (max-width: 420px) {
+    .intro {
+        margin-top: -44px;
+        padding-inline: 16px;
     }
 }
 
