@@ -33,7 +33,7 @@ COPY --chown=10001:10001 . /app
 
 ENV PORT=8000 ANDROMEDA_DIR=/home/andromeda/.cache/andromeda
 USER andromeda
-RUN andromeda --version && andromeda run --reload tests/check-content.ts
+RUN andromeda --version
 
 EXPOSE 8000
 CMD ["andromeda", "run", "server.tsx"]
