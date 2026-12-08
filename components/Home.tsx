@@ -19,42 +19,6 @@ export function Home({ httpSource, rustSource, httpConfig, rustConfig }: HomePro
           <p>Andromeda runs JavaScript and TypeScript outside the browser, with built-in web APIs and support for native Rust extensions.</p>
         </div>
       </section>
-      <section class="examples" aria-labelledby="http-title">
-        <h2 id="http-title">Build a web server</h2>
-        <p class="section-description">Start a server with Andromeda's built-in HTTP API. Write the page in JSX and use Preact to turn it into HTML.</p>
-        <ol class="walkthrough">
-          <li>
-            <h3>Create a project</h3>
-            <p>Install Andromeda using the command below, then create a folder called <code>hello-andromeda</code>. Save this as <code>andromeda.json</code> inside it. The import map tells Andromeda where to download Preact and its HTML renderer.</p>
-            <SourceBlock name="andromeda.json" href="/examples/http/andromeda.json" source={httpConfig} />
-          </li>
-          <li>
-            <h3>Write the server</h3>
-            <p>Save this as <code>server.tsx</code> in the same folder. Each request receives an HTML page rendered from JSX. The <code>.tsx</code> extension lets you use JSX in TypeScript.</p>
-            <SourceBlock name="server.tsx" href="/examples/http/server.tsx" source={httpSource} />
-          </li>
-          <li>
-            <h3>Run it</h3>
-            <p>Open a terminal in <code>hello-andromeda</code> and run this command. Andromeda downloads the imports and starts your server. Visit <a href="http://localhost:8080">localhost:8080</a> to see the page.</p>
-            <pre class="command-block"><Code source="andromeda run server.tsx" language="sh" /></pre>
-          </li>
-        </ol>
-        <fieldset class="switcher install">
-          <legend class="sr-only">Install Andromeda for your platform</legend>
-          <input class="sr-only" id="macos" type="radio" name="platform" defaultChecked />
-          <label for="macos">macOS</label>
-          <input class="sr-only" id="linux" type="radio" name="platform" />
-          <label for="linux">Linux</label>
-          <input class="sr-only" id="windows" type="radio" name="platform" />
-          <label for="windows">Windows</label>
-          <button class="install-copy" type="button" hidden aria-live="polite">Copy</button>
-          <div class="panels commands">
-            <pre class="panel macos"><Code source={shell} language="sh" /></pre>
-            <pre class="panel linux"><Code source={shell} language="sh" /></pre>
-            <pre class="panel windows"><Code source="irm https://tryandromeda.dev/install.ps1 | iex" language="powershell" /></pre>
-          </div>
-        </fieldset>
-      </section>
       <section class="examples" aria-labelledby="runtime-title">
         <h2 id="runtime-title">Build your own runtime</h2>
         <p class="section-description">Need JavaScript inside a Rust application? Andromeda Core lets you create a runtime and give JavaScript access to your Rust functions.</p>
@@ -78,6 +42,46 @@ export function Home({ httpSource, rustSource, httpConfig, rustConfig }: HomePro
             <pre class="command-block"><Code source="cargo run" language="sh" /></pre>
             <p class="output-label">JavaScript calls your native function, which prints this greeting from Rust.</p>
             <pre class="command-block"><code>Hello from your Rust extension!</code></pre>
+          </li>
+        </ol>
+      </section>
+      <section class="examples" aria-labelledby="http-title">
+        <h2 id="http-title">Build a web server</h2>
+        <p class="section-description">Start a server with Andromeda's built-in HTTP API. Write the page in JSX and use Preact to turn it into HTML.</p>
+        <ol class="walkthrough">
+          <li>
+            <h3>Create a project</h3>
+            <p>Create a folder called <code>hello-andromeda</code> and save this as <code>andromeda.json</code> inside it. The import map tells Andromeda where to download Preact and its HTML renderer.</p>
+            <SourceBlock name="andromeda.json" href="/examples/http/andromeda.json" source={httpConfig} />
+          </li>
+          <li>
+            <h3>Write the server</h3>
+            <p>Save this as <code>server.tsx</code> in the same folder. Each request receives an HTML page rendered from JSX. The <code>.tsx</code> extension lets you use JSX in TypeScript.</p>
+            <SourceBlock name="server.tsx" href="/examples/http/server.tsx" source={httpSource} />
+          </li>
+          <li>
+            <h3>Install Andromeda</h3>
+            <p>Install the Andromeda CLI for your platform.</p>
+            <fieldset class="switcher install">
+              <legend class="sr-only">Install Andromeda for your platform</legend>
+              <input class="sr-only" id="macos" type="radio" name="platform" defaultChecked />
+              <label for="macos">macOS</label>
+              <input class="sr-only" id="linux" type="radio" name="platform" />
+              <label for="linux">Linux</label>
+              <input class="sr-only" id="windows" type="radio" name="platform" />
+              <label for="windows">Windows</label>
+              <button class="install-copy" type="button" hidden aria-live="polite">Copy</button>
+              <div class="panels commands">
+                <pre class="panel macos"><Code source={shell} language="sh" /></pre>
+                <pre class="panel linux"><Code source={shell} language="sh" /></pre>
+                <pre class="panel windows"><Code source="irm https://tryandromeda.dev/install.ps1 | iex" language="powershell" /></pre>
+              </div>
+            </fieldset>
+          </li>
+          <li>
+            <h3>Run it</h3>
+            <p>Open a terminal in <code>hello-andromeda</code> and run this command. Andromeda downloads the imports and starts your server. Visit <a href="http://localhost:8080">localhost:8080</a> to see the page.</p>
+            <pre class="command-block"><Code source="andromeda run server.tsx" language="sh" /></pre>
           </li>
         </ol>
       </section>
