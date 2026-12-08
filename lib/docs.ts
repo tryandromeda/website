@@ -55,6 +55,7 @@ const pages = [
   ["api/canvas", "Canvas", "APIs", "Draw with OffscreenCanvas and the 2D context."],
   ["api/window", "Native windows", "APIs", "Create a window and present a canvas."],
   ["api/ffi", "Foreign function interface", "APIs", "Call native libraries from JavaScript."],
+  ["ecosystem/persei", "Persei", "Ecosystem", "Web framework with routing, file routes, Preact SSR, islands, and middleware."],
   ["examples", "Examples", "Examples", "Small programs you can copy into your own project."],
   ["examples/fizzbuzz", "FizzBuzz", "Examples", "A first TypeScript script."],
   ["examples/sqlite", "A SQLite program", "Examples", "Insert and query records with bound parameters."],

@@ -181,6 +181,47 @@ nav a:hover {
         transform: rotate(360deg);
     }
 }
+@media (prefers-reduced-motion: no-preference) {
+    .sandstorm-far .sandstorm-drift {
+        animation: sandstorm-drift-far 26s ease-in-out infinite alternate;
+    }
+    .sandstorm-mid .sandstorm-drift {
+        animation: sandstorm-drift-mid 18s ease-in-out infinite alternate;
+    }
+    .sandstorm-near .sandstorm-drift {
+        animation: sandstorm-drift-near 13s ease-in-out infinite alternate;
+    }
+}
+@keyframes sandstorm-drift-far {
+    from {
+        transform: translate3d(-180px, 14px, 0);
+        opacity: 0.72;
+    }
+    to {
+        transform: translate3d(220px, -18px, 0);
+        opacity: 0.96;
+    }
+}
+@keyframes sandstorm-drift-mid {
+    from {
+        transform: translate3d(-260px, 10px, 0);
+        opacity: 0.68;
+    }
+    to {
+        transform: translate3d(260px, -22px, 0);
+        opacity: 0.98;
+    }
+}
+@keyframes sandstorm-drift-near {
+    from {
+        transform: translate3d(-320px, 8px, 0);
+        opacity: 0.55;
+    }
+    to {
+        transform: translate3d(280px, -16px, 0);
+        opacity: 0.88;
+    }
+}
 h1 {
     margin: 0;
     font-size: clamp(28px, 4.5vw, 42px);
