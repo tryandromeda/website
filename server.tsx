@@ -62,4 +62,10 @@ app.get("/", (ctx) => ctx.html("<!doctype html>" + renderToString(
   </Document>,
 )));
 
-await app.listen({ hostname: "0.0.0.0", port: Number(env.get("PORT") ?? "8000") });
+await app.listen({
+  hostname: "0.0.0.0",
+  port: Number(env.get("PORT") ?? "8000"),
+  onListen: ({ hostname, port }) => {
+    console.log(`Listening on http://${hostname}:${port}`);
+  },
+});
