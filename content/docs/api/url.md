@@ -8,7 +8,7 @@ url.searchParams.set("page", "2");
 console.log(url.href);
 ```
 
-A URL's `searchParams` stays linked to its query string. A relative URL needs a base when constructing `URL`.
+A URL's `searchParams` stays linked to its query string. A relative URL needs a base when constructing `URL`. Static helpers `URL.parse`, `URL.canParse`, `URL.createObjectURL`, and `URL.revokeObjectURL` are also available.
 
 ## Query parameters
 

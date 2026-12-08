@@ -8,7 +8,9 @@ The reference CLI exposes web-compatible globals and native modules. An embedded
 - [andromeda:tty](/docs/api/tty) for terminal I/O.
 - [andromeda:http](/docs/api/serve) for HTTP serving and WebSocket upgrades.
 - [andromeda:sockets](/docs/api/sockets) for TCP, TLS, and stream-based sockets.
-- [andromeda:time](/docs/api/time), [andromeda:cron](/docs/api/cron), and [andromeda:window](/docs/api/window) for their named capabilities.
+- [andromeda:sqlite](/docs/api/sqlite) for synchronous SQLite databases and prepared statements.
+- [andromeda:ffi](/docs/api/ffi) for native library loading, pointers, and callbacks.
+- [andromeda:time](/docs/api/time), [andromeda:cron](/docs/api/cron), [andromeda:window](/docs/api/window), and `andromeda:transpile` for their named capabilities.
 
 ## Web globals
 
@@ -16,7 +18,7 @@ The relevant extensions install Fetch, URLs, streams, workers, events, crypto, f
 
 ## Build-dependent APIs
 
-The CLI's HTTP, canvas, window, crypto, and storage extensions are controlled by Cargo features. Core alone does not install those APIs. A host must include each extension and its declared dependencies.
+The CLI's HTTP, canvas, window, crypto, FFI, transpile, and storage extensions are controlled by Cargo features. Core alone does not install those APIs. A host must include each extension and its declared dependencies.
 
 ## API reference sources
 

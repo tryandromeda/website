@@ -1,6 +1,8 @@
 Save this as `main.ts`. The example uses an in-memory database, so it does not create or overwrite an application database.
 
 ```ts
+import { DatabaseSync } from "andromeda:sqlite";
+
 const db = new DatabaseSync(":memory:");
 db.exec("CREATE TABLE notes (id INTEGER PRIMARY KEY, body TEXT NOT NULL)");
 const insert = db.prepare("INSERT INTO notes (body) VALUES (?)");
@@ -21,7 +23,7 @@ db.close();
 andromeda run main.ts
 ```
 
-Use a CLI build with its storage feature enabled. `DatabaseSync` is supplied by the SQLite extension, not imported from a Node.js module.
+Use a CLI build with its `storage` feature enabled. Import `DatabaseSync` (or its `Database` alias) from `andromeda:sqlite`.
 
 ## Keep data
 

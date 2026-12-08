@@ -8,7 +8,7 @@ console.log(blob.size);
 console.log(await blob.text());
 ```
 
-A Blob exposes `text`, `arrayBuffer`, `slice`, and `stream`. Use the stream when feeding a pipeline without first collecting all content into a string.
+A Blob exposes `text`, `bytes`, `arrayBuffer`, `slice`, and `stream`. Use the stream when feeding a pipeline without first collecting all content into a string. `File` inherits from `Blob` (`file instanceof Blob` is `true`).
 
 ## Name a file
 

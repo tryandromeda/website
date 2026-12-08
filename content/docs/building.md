@@ -17,7 +17,7 @@ cargo run -p andromeda -- run examples/fizzbuzz.ts
 
 ## Feature selection
 
-The CLI's defaults enable canvas, crypto, JSX, HTTP serving, storage, and native windows. A smaller CLI build can disable those optional features.
+The CLI's defaults enable canvas, crypto, FFI, JSX, HTTP serving, storage, transpile, and native windows. A smaller CLI build can disable those optional features.
 
 ```sh
 cargo build --locked -p andromeda --no-default-features

@@ -19,7 +19,7 @@ Caches support matching entries, storing responses, listing keys, and deleting e
 
 ## Persistence and boundaries
 
-The native implementation stores its database under the system temporary directory in `andromeda_cache_storage/cache_storage.db`. It is not an automatic HTTP cache and does not imply a service-worker lifecycle or browser-origin isolation.
+The native implementation stores `cache_storage.db` in the runtime's storage directory, persisting request metadata, response headers, and binary response bodies. It is not an automatic HTTP cache and does not imply a service-worker lifecycle or browser-origin isolation.
 
 Choose cache names and lifecycle rules for your application. Temporary-directory cleanup can remove data. Use a database with an explicit durable location when data must survive such cleanup.
 

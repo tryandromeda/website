@@ -1,8 +1,10 @@
-The SQLite extension exposes global `DatabaseSync`, its `Database` alias, and prepared statements. Operations are synchronous and block the current JavaScript thread.
+The `andromeda:sqlite` module exports `DatabaseSync`, its `Database` alias, `StatementSync`, and `constants`. Operations are synchronous and block the current JavaScript thread.
 
 ## Open a database
 
 ```ts
+import { DatabaseSync } from "andromeda:sqlite";
+
 const db = new DatabaseSync(":memory:");
 db.exec("CREATE TABLE messages (id INTEGER PRIMARY KEY, body TEXT)");
 const insert = db.prepare("INSERT INTO messages (body) VALUES (?)");

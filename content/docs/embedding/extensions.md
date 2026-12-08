@@ -7,9 +7,13 @@ An extension packages native functions, bootstrap sources, and importable JavaSc
 - `ops` lists native functions installed by `ExtensionOp`.
 - `storage` optionally initializes typed state shared by that extension's operations.
 - `files` contains bootstrap sources evaluated during initialization.
-- `modules` publishes specifier/source pairs through `ExtensionModule`.
+- `modules` publishes JavaScript module sources (`ExtensionModule::new`) or pure-Rust synthetic modules (`ExtensionModule::native`).
 
 The host must supply required dependencies. The resolver orders them before consumers and rejects missing dependencies, duplicate IDs, cycles, and conflicting module sources.
+
+## Native synthetic modules
+
+Extensions can expose pure-Rust modules directly without shipping JavaScript wrapper files by using `andromeda-native` and `ExtensionModule::native`. The `#[native_module("...")]` and `#[native_class]` macros bind Rust structs and methods onto Nova `EmbedderObject` instances and automatically generate matching `.d.ts` declarations.
 
 ## Expose a native function
 
