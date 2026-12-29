@@ -45,11 +45,14 @@ app.use(pwa({
     icons: [{ src: "/logo.svg", sizes: "any" }],
   },
   serviceWorker: {
-    cacheVersion: "andromeda-web-v1",
-    precache: ["/styles.css", "/logo.svg", "/copy.js"],
+    cacheVersion: "andromeda-web-v20",
+    precache: ["/styles.css", "/landing.css", "/logo.svg", "/copy.js", "/galaxy.js", "/fonts/GeistMono-Variable.woff2", "/grain.svg", "/desert-horizon.svg"],
     offlinePage: true,
     rules: [
       { match: "/styles.css", strategy: "stale-while-revalidate", cacheName: "static" },
+      { match: "/landing.css", strategy: "stale-while-revalidate", cacheName: "static" },
+      { match: "/galaxy.js", strategy: "stale-while-revalidate", cacheName: "static" },
+      { match: "/fonts/GeistMono-Variable.woff2", strategy: "cache-first", cacheName: "static" },
       { match: "/logo.svg", strategy: "cache-first", cacheName: "static" },
       { match: "/andromeda.svg", strategy: "cache-first", cacheName: "static" },
     ],
@@ -57,8 +60,8 @@ app.use(pwa({
 }));
 app.use(serveStatic({ root: publicDir }));
 app.get("/", (ctx) => ctx.html("<!doctype html>" + renderToString(
-  <Document title="Andromeda" description="A JavaScript and TypeScript runtime powered by Rust and Nova. Run scripts, serve the web, or build your own runtime.">
-      <Home httpSource={httpSource} rustSource={rustSource} httpConfig={httpConfig} rustConfig={rustConfig} />
+  <Document title="Andromeda" description="Run JavaScript and TypeScript with familiar web APIs, or embed Andromeda in Rust and build a runtime with your own extensions.">
+    <Home />
   </Document>,
 )));
 
