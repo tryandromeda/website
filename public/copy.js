@@ -28,23 +28,9 @@ function addCopyButton(container, getCode) {
     reset = setTimeout(restore, 2000);
   });
   container.append(button);
-  return restore;
-}
-
-const install = document.querySelector(".install");
-if (install) {
-  const placeholder = install.querySelector(".install-copy");
-  placeholder.remove();
-  const restore = addCopyButton(install, () => {
-    const platform = install.querySelector("input:checked").id;
-    return install.querySelector(`.commands .${platform} code`);
-  });
-  install.lastElementChild.classList.add("install-copy");
-  install.addEventListener("change", restore);
 }
 
 for (const pre of document.querySelectorAll("main pre")) {
-  if (pre.closest(".install")) continue;
   const code = pre.querySelector("code");
   if (!code) continue;
   const source = pre.closest(".source-block");

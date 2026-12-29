@@ -34,26 +34,21 @@ use std::sync::mpsc;
 use andromeda_core::{
     Extension, ExtensionModule, ExtensionOp, HostData, Runtime, RuntimeConfig, RuntimeFile,
 };
-use nova_vm::{
-    ecmascript::{Agent, ArgumentsList, JsResult, Value},
-    engine::GcScope,
-};
-
-fn greet<'gc>(
-    _agent: &mut Agent,
-    _this: Value,
-    _args: ArgumentsList,
-    _gc: GcScope<'gc, '_>,
-) -> JsResult<'gc, Value<'gc>> {
-    println!("Hello from your Rust extension!");
-    Ok(Value::Undefined)
-}
+use nova_vm::ecmascript::Value;
 
 fn main() {
     let extension = Extension {
         id: "my:greetings",
         dependencies: &[],
-        ops: vec![ExtensionOp::new("greet", greet, 0, false)],
+        ops: vec![ExtensionOp::new(
+            "greet",
+            |_, _, _, _| {
+                println!("Hello from your Rust extension!");
+                Ok(Value::Undefined)
+            },
+            0,
+            false,
+        )],
         modules: const {
             &[ExtensionModule::new(
                 "my:greetings",

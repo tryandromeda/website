@@ -1,99 +1,138 @@
 import { Code } from "./Code.tsx";
 import { HeroArt } from "./HeroArt.tsx";
 
-interface HomeProps {
-  httpSource: string;
-  rustSource: string;
-  httpConfig: string;
-  rustConfig: string;
-}
+const features = [
+  {
+    title: "TypeScript/Javascript",
+    description: "Run scripts on Nova, a JavaScript engine written in Rust.",
+    href: "/docs/quick-start",
+    icon: "m8 6-5 6 5 6m8-12 5 6-5 6m-2-15-4 18",
+  },
+  {
+    title: "Web APIs",
+    description: "Use fetch, URLs, streams, and workers without a browser.",
+    href: "/docs/api/web",
+    icon: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z",
+  },
+  {
+    title: "HTTP & WebSockets",
+    description: "Serve HTTP requests and upgrade connections to WebSockets.",
+    href: "/docs/api/serve",
+    icon: "M4 5h16v6H4zm0 8h16v6H4zm3-5h1m-1 8h1m7-8h2m-2 8h2",
+  },
+  {
+    title: "Embedding in Rust",
+    description: "Run JavaScript inside your Rust application and choose which extensions it can use.",
+    href: "/docs/embedding",
+    icon: "m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5",
+  },
+  {
+    title: "SQLite",
+    description: "Open local or in-memory databases and run prepared statements.",
+    href: "/docs/api/sqlite",
+    icon: "M20 6c0 1.7-3.6 3-8 3S4 7.7 4 6s3.6-3 8-3 8 1.3 8 3ZM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3",
+  },
+  {
+    title: "Filesystem",
+    description: "Read and write files, list directories, and inspect metadata.",
+    href: "/docs/api/file-system",
+    icon: "M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z",
+  },
+  {
+    title: "Canvas",
+    description: "Draw shapes and text or work with images using a 2D context.",
+    href: "/docs/api/canvas",
+    icon: "M3 4h18v16H3zM3 16l5-5 5 5m-2-2 4-4 6 6M16 7h1",
+  },
+  {
+    title: "Task scheduling",
+    description: "Run recurring JavaScript tasks on a cron schedule.",
+    href: "/docs/api/cron",
+    icon: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l3 2",
+  },
+];
 
-export function Home({ httpSource, rustSource, httpConfig, rustConfig }: HomeProps) {
-  const shell = "curl -fsSL https://tryandromeda.dev/install.sh | bash";
+const rustExample = `let extension = Extension {
+    id: "my:greetings",
+    ops: vec![ExtensionOp::new(
+        "greet",
+        |_, _, _, _| {
+            println!("Hello from your Rust extension!");
+            Ok(Value::Undefined)
+        },
+        0,
+        false,
+    )],
+    modules: const {
+        &[ExtensionModule::new(
+            "my:greetings",
+            "export const greet = () => __andromeda__.greet();",
+        )]
+    },
+    dependencies: &[],
+    files: vec![],
+    storage: None,
+};`;
+
+const javascriptExample = `import { greet } from "my:greetings";
+
+greet();`;
+
+export function Home() {
   return (
-    <main id="main" class="page">
-      <section class="intro" aria-labelledby="intro-title">
+    <main id="main" class="landing landing-wrap">
+      <section class="landing-hero" aria-labelledby="hero-title">
         <HeroArt />
-        <div class="intro-copy">
-          <h1 id="intro-title">JavaScript and TypeScript.<br />Powered by Rust and Nova.</h1>
-          <p>Andromeda runs JavaScript and TypeScript outside the browser, with built-in web APIs and support for native Rust extensions.</p>
+        <img class="hero-horizon" src="/desert-horizon.svg" alt="" width="1200" height="144" />
+        <div class="hero-copy">
+          <h1 id="hero-title">Modular <strong>TypeScript &amp; JavaScript</strong> runtime</h1>
+          <p>Andromeda runs on Rust and Nova. Use its built-in APIs or embed it in Rust and add your own extensions.</p>
+          <div class="hero-actions">
+            <a class="hero-button hero-docs-link" href="/docs">Documentation</a>
+            <a class="hero-button hero-source-link" href="https://github.com/tryandromeda/andromeda">Source Code</a>
+          </div>
         </div>
       </section>
-      <section class="examples" aria-labelledby="runtime-title">
-        <h2 id="runtime-title">Build your own runtime</h2>
-        <p class="section-description">Need JavaScript inside a Rust application? Andromeda Core lets you create a runtime and give JavaScript access to your Rust functions.</p>
-        <ol class="walkthrough">
-          <li>
-            <h3>Create a Rust project</h3>
-            <p>With <a href="https://rustup.rs/">Rust and Cargo installed</a>, create a new application and select the Rust toolchain used by this development version. You do not need the Andromeda CLI for this example.</p>
-            <pre class="command-block"><Code source={"cargo new custom-runtime\ncd custom-runtime\nrustup toolchain install nightly-2026-10-15\nrustup override set nightly-2026-10-15"} language="sh" /></pre>
-            <p class="setup-note">Replace <code>Cargo.toml</code> with the following. Cargo downloads Andromeda Core and the matching Nova engine from GitHub. The revisions pin this example to a specific development version.</p>
-            <SourceBlock name="Cargo.toml" href="/examples/custom-runtime/Cargo.toml" source={rustConfig} />
-          </li>
-          <li>
-            <h3>Register a native extension</h3>
-            <p>Replace <code>src/main.rs</code> with this code. The <code>greet</code> function runs in Rust. An <code>ExtensionOp</code> exposes it to JavaScript, and an <code>ExtensionModule</code> makes it importable as <code>my:greetings</code>.</p>
-            <p><code>Runtime::try_new</code> creates the runtime with your extension. Calling <code>run()</code> executes a JavaScript program that imports <code>greet</code> and calls it.</p>
-            <SourceBlock name="src/main.rs" href="/examples/custom-runtime/src/main.rs" source={rustSource} />
-          </li>
-          <li>
-            <h3>Run your runtime</h3>
-            <p>In your <code>custom-runtime</code> folder, build and start the application.</p>
-            <pre class="command-block"><Code source="cargo run" language="sh" /></pre>
-            <p class="output-label">JavaScript calls your native function, which prints this greeting from Rust.</p>
-            <pre class="command-block"><code>Hello from your Rust extension!</code></pre>
-          </li>
-        </ol>
+
+      <section id="features" class="landing-section" aria-label="Features">
+        <ul class="feature-list">
+          {features.map((feature) => (
+            <li class="feature-row" key={feature.title}>
+              <h3 class="feature-title">
+                <svg class="feature-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d={feature.icon} /></svg>
+                <a href={feature.href}>{feature.title}</a>
+              </h3>
+              <p>{feature.description}</p>
+            </li>
+          ))}
+        </ul>
       </section>
-      <section class="examples" aria-labelledby="http-title">
-        <h2 id="http-title">Build a web server</h2>
-        <p class="section-description">Start a server with Andromeda's built-in HTTP API. Write the page in JSX and use Preact to turn it into HTML.</p>
-        <ol class="walkthrough">
-          <li>
-            <h3>Create a project</h3>
-            <p>Create a folder called <code>hello-andromeda</code> and save this as <code>andromeda.json</code> inside it. The import map tells Andromeda where to download Preact and its HTML renderer.</p>
-            <SourceBlock name="andromeda.json" href="/examples/http/andromeda.json" source={httpConfig} />
-          </li>
-          <li>
-            <h3>Write the server</h3>
-            <p>Save this as <code>server.tsx</code> in the same folder. Each request receives an HTML page rendered from JSX. The <code>.tsx</code> extension lets you use JSX in TypeScript.</p>
-            <SourceBlock name="server.tsx" href="/examples/http/server.tsx" source={httpSource} />
-          </li>
-          <li>
-            <h3>Install Andromeda</h3>
-            <p>Install the Andromeda CLI for your platform.</p>
-            <fieldset class="switcher install">
-              <legend class="sr-only">Install Andromeda for your platform</legend>
-              <input class="sr-only" id="macos" type="radio" name="platform" defaultChecked />
-              <label for="macos">macOS</label>
-              <input class="sr-only" id="linux" type="radio" name="platform" />
-              <label for="linux">Linux</label>
-              <input class="sr-only" id="windows" type="radio" name="platform" />
-              <label for="windows">Windows</label>
-              <button class="install-copy" type="button" hidden aria-live="polite">Copy</button>
-              <div class="panels commands">
-                <pre class="panel macos"><Code source={shell} language="sh" /></pre>
-                <pre class="panel linux"><Code source={shell} language="sh" /></pre>
-                <pre class="panel windows"><Code source="irm https://tryandromeda.dev/install.ps1 | iex" language="powershell" /></pre>
-              </div>
-            </fieldset>
-          </li>
-          <li>
-            <h3>Run it</h3>
-            <p>Open a terminal in <code>hello-andromeda</code> and run this command. Andromeda downloads the imports and starts your server. Visit <a href="http://localhost:8080">localhost:8080</a> to see the page.</p>
-            <pre class="command-block"><Code source="andromeda run server.tsx" language="sh" /></pre>
-          </li>
-        </ol>
+
+      <section id="extensions" class="landing-section" aria-label="Rust extensions">
+        <div class="extension-body">
+          <div class="extension-demo">
+            <SourceBlock name="src/main.rs" language="rust" source={rustExample} />
+            <div class="demo-script">
+              <SourceBlock name="main.js" language="javascript" source={javascriptExample} />
+              <div class="demo-output"><span>Output</span><code>Hello from your Rust extension!</code></div>
+            </div>
+          </div>
+          <p>Register a Rust function and expose it as a JavaScript module.</p>
+          <div class="landing-links">
+            <a href="/docs/embedding/extensions">Extension guide</a>
+            <a href="/docs/embedding">Complete example</a>
+          </div>
+        </div>
       </section>
     </main>
   );
 }
 
-function SourceBlock({ name, href, source }: { name: string; href: string; source: string }) {
+function SourceBlock({ name, language, source }: { name: string; language: string; source: string }) {
   return (
     <div class="source-block">
-      <div class="file-heading"><span>{name}</span><a href={href} download>Download</a></div>
-      <pre><Code source={source} language={name.endsWith(".tsx") ? "tsx" : name.endsWith(".rs") ? "rust" : name.endsWith(".json") ? "json" : "toml"} /></pre>
+      <div class="file-heading"><span>{name}</span></div>
+      <pre tabindex="0" aria-label={`${name} code example`}><Code source={source} language={language} /></pre>
     </div>
   );
 }
